@@ -3,6 +3,7 @@
 import { MobileTabBar, Sidebar, Topbar } from '@/components/layout';
 import { TripDateEditor } from '@/components/trip/TripDateEditor';
 import { AuthGuard } from '@/components/auth/AuthGuard';
+import { TripAccessGate } from '@/components/trip/TripAccessGate';
 import { useIsDesktop } from '@/hooks/use-is-desktop';
 import { useAppStore } from '@/stores/app-store';
 import { useTrip, useUpdateTrip } from '@/hooks/use-trips';
@@ -17,7 +18,9 @@ export default function TripLayout({
 }) {
   return (
     <AuthGuard>
-      <TripLayoutInner>{children}</TripLayoutInner>
+      <TripAccessGate>
+        <TripLayoutInner>{children}</TripLayoutInner>
+      </TripAccessGate>
     </AuthGuard>
   );
 }
