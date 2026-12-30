@@ -249,6 +249,14 @@ export function TripCreateModal({ open, onClose }: TripCreateModalProps) {
               (r) =>
                 r.status === 'fulfilled' && r.value.status === 'not_registered',
             ).length;
+            // 요청 자체가 실패한 초대(네트워크/서버 오류)는 조용히 묻히지 않게 알린다
+            const failed = results.filter(
+              (r) => r.status === 'rejected',
+            ).length;
+            if (failed > 0)
+              toast.error(
+                `${failed}명에게 초대를 보내지 못했어요. 멤버 화면에서 다시 초대해 주세요`,
+              );
             if (invited > 0) toast.success(`${invited}명에게 초대를 보냈어요`);
             if (notReg > 0)
               toast.info(

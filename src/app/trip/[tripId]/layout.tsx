@@ -6,7 +6,7 @@ import { AuthGuard } from '@/components/auth/AuthGuard';
 import { useIsDesktop } from '@/hooks/use-is-desktop';
 import { useAppStore } from '@/stores/app-store';
 import { useTrip, useUpdateTrip } from '@/hooks/use-trips';
-import { useMembers } from '@/hooks/use-members';
+import { useAcceptedMembers } from '@/hooks/use-members';
 import { toast } from '@/stores/toast-store';
 import { useParams, usePathname } from 'next/navigation';
 
@@ -31,7 +31,7 @@ function TripLayoutInner({ children }: { children: React.ReactNode }) {
 
   // 실제 여행/멤버 데이터
   const { data: trip } = useTrip(tripId);
-  const { data: members = [] } = useMembers(tripId);
+  const { data: members = [] } = useAcceptedMembers(tripId);
   const updateTripMut = useUpdateTrip(tripId);
 
   const tripTitle = trip?.title ?? '여행';

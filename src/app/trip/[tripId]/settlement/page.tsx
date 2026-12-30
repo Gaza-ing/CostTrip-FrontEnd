@@ -7,7 +7,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { HeaderActionButton } from '@/components/layout';
 import { useHeaderAction } from '@/hooks/use-header-action';
 import { formatKRW, cn } from '@/lib/utils';
-import { useMembers } from '@/hooks/use-members';
+import { useAcceptedMembers } from '@/hooks/use-members';
 import { useMyProfile } from '@/hooks/use-my-profile';
 import { useSettlement, useToggleTransfer } from '@/hooks/use-settlement';
 import { toast } from '@/stores/toast-store';
@@ -19,7 +19,7 @@ export default function SettlementPage() {
   const params = useParams();
   const tripId = params.tripId as string;
 
-  const { data: members = [] } = useMembers(tripId);
+  const { data: members = [] } = useAcceptedMembers(tripId);
   const { userId: myUserId, avatarColor: myColor } = useMyProfile();
   const { data: settlement, isLoading } = useSettlement(tripId);
   const toggleTransferMut = useToggleTransfer(tripId);

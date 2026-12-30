@@ -13,7 +13,7 @@ import {
   usePlanCostSummary,
 } from '@/hooks/use-budgets';
 import { useTrip } from '@/hooks/use-trips';
-import { useMembers } from '@/hooks/use-members';
+import { useAcceptedMembers } from '@/hooks/use-members';
 import { toast } from '@/stores/toast-store';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
@@ -56,7 +56,7 @@ function BudgetSetupForm({
   initial: BudgetData;
 }) {
   const { data: trip } = useTrip(tripId);
-  const { data: members = [] } = useMembers(tripId);
+  const { data: members = [] } = useAcceptedMembers(tripId);
   const saveBudgetsMut = useSaveBudgets(tripId);
   // 일정에서 나온 카테고리별 예상 지출(프론트 카테고리 id 기준)
   const { data: planCost } = usePlanCostSummary(tripId);
