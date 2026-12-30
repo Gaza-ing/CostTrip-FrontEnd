@@ -81,11 +81,14 @@ export default function MembersPage() {
   }, [openMenuId]);
 
   // 통계
-  const totalMembers = members.length;
-  const registeredMembers = members.filter((m) => m.userId !== null).length;
-  const pendingInvites = members.filter(
-    (m) => m.inviteStatus === 'invited',
+  // 수락한 멤버만 '멤버'로 센다. 초대 대기(invited)는 별도 목록으로 분리.
+  const acceptedMembers = members.filter((m) => m.inviteStatus === 'accepted');
+  const pendingMembers = members.filter((m) => m.inviteStatus === 'invited');
+  const totalMembers = acceptedMembers.length;
+  const registeredMembers = acceptedMembers.filter(
+    (m) => m.userId !== null,
   ).length;
+  const pendingInvites = pendingMembers.length;
 
   // 초대 코드/링크 (서버 생성 결과. 아직 없으면 안내)
   const inviteCode = invite?.inviteCode ?? '- - -';
@@ -255,7 +258,7 @@ export default function MembersPage() {
 
           {/* 멤버 행 */}
           <div className="space-y-3">
-            {members.map((m) => {
+            {acceptedMembers.map((m) => {
               const isOwner = m.role === 'owner';
               const isVirtual = m.userId === null;
               // 실제 로그인 사용자 본인인지 (목록 순서가 아니라 userId로 판정)
@@ -390,7 +393,35 @@ export default function MembersPage() {
             })}
           </div>
 
-          {/* 대기 중 초대 */}
+          {/* 대기 중 초대: 수락 전에는 멤버가 아니므로 별도로 표시 */}
+          {pendingMembers.length > 0 && (
+            <div className="mt-4 border-t border-surface-line pt-3">
+              <p className="mb-2 text-[11px] font-semibold text-ink-3">
+                수락 대기 중
+              </p>
+              <div className="space-y-2">
+                {pendingMembers.map((m) => (
+                  <div
+                    key={m.id}
+                    className="flex items-center justify-between gap-2"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <Avatar
+                        name={m.displayName}
+                        colorSeed={m.id}
+                        color={m.avatarColor ?? undefined}
+                        size={28}
+                      />
+                      <span className="truncate text-sm text-ink-2">
+                        {m.displayName}
+                      </span>
+                    </div>
+                    <Badge variant="warn">초대 대기</Badge>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* 가상 멤버 추가 */}
           <div className="mt-4 pt-3 border-t border-surface-line">
