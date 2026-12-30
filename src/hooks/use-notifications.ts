@@ -11,6 +11,10 @@ export function useNotifications() {
   return useQuery({
     queryKey: ['notifications'],
     queryFn: fetchNotifications,
+    // 초대 등 새 알림이 열어둔 화면에도 반영되도록 주기적으로 갱신하고,
+    // 탭으로 돌아왔을 때도 즉시 확인한다. (전역 기본값은 focus 갱신 꺼짐)
+    refetchInterval: 30 * 1000,
+    refetchOnWindowFocus: true,
   });
 }
 

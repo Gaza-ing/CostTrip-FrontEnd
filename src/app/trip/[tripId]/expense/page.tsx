@@ -11,7 +11,7 @@ import { CATEGORIES, splitMethodLabel } from '@/lib/constants';
 import { formatKRW, cn } from '@/lib/utils';
 import { selectMemberName } from '@/stores';
 import { useExpenses, useDeleteExpense } from '@/hooks/use-expenses';
-import { useMembers } from '@/hooks/use-members';
+import { useAcceptedMembers } from '@/hooks/use-members';
 import { useBudgets } from '@/hooks/use-budgets';
 import { useTrip } from '@/hooks/use-trips';
 import { useDays } from '@/hooks/use-plan';
@@ -45,7 +45,7 @@ export default function ExpenseListPage() {
   // 서버 데이터
   const { data: tripExpenses = [] } = useExpenses(tripId);
   const deleteExpenseMut = useDeleteExpense(tripId);
-  const { data: members = [] } = useMembers(tripId);
+  const { data: members = [] } = useAcceptedMembers(tripId);
   const allMembers = members;
   const { data: budgetData } = useBudgets(tripId);
 

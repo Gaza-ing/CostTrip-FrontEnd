@@ -6,7 +6,7 @@ import { Select } from '@/components/ui/Select';
 import { CATEGORIES } from '@/lib/constants';
 import { CategoryIcon } from '@/lib/category-icons';
 import { formatKRW, cn } from '@/lib/utils';
-import { useMembers } from '@/hooks/use-members';
+import { useAcceptedMembers } from '@/hooks/use-members';
 import {
   useCreateExpense,
   useUpdateExpense,
@@ -60,7 +60,7 @@ export default function ExpenseAddPage() {
   const editId = searchParams.get('edit');
   const isEdit = !!editId;
 
-  const { data: members = [] } = useMembers(tripId);
+  const { data: members = [] } = useAcceptedMembers(tripId);
   const { data: trip } = useTrip(tripId);
   const { data: days = [] } = useDays(tripId, trip?.startDate);
   const createExpenseMut = useCreateExpense(tripId);

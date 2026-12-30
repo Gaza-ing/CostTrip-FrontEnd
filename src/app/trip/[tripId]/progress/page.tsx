@@ -9,7 +9,7 @@ import { CATEGORIES, splitMethodLabel } from '@/lib/constants';
 import { CategoryIcon } from '@/lib/category-icons';
 import { formatKRW, cn } from '@/lib/utils';
 import { useTrip } from '@/hooks/use-trips';
-import { useMembers } from '@/hooks/use-members';
+import { useAcceptedMembers } from '@/hooks/use-members';
 import { useExpenses } from '@/hooks/use-expenses';
 import { useBudgets, usePlanCostSummary } from '@/hooks/use-budgets';
 import { useDays } from '@/hooks/use-plan';
@@ -51,7 +51,7 @@ export default function ProgressDashboardPage() {
 
   // 서버 데이터
   const { data: trip } = useTrip(tripId);
-  const { data: members = [] } = useMembers(tripId);
+  const { data: members = [] } = useAcceptedMembers(tripId);
   const { data: expenses = [] } = useExpenses(tripId);
   const { data: budgetData } = useBudgets(tripId);
   const { data: planCostSummary } = usePlanCostSummary(tripId);

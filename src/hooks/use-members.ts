@@ -20,6 +20,21 @@ export function useMembers(tripId: string) {
   });
 }
 
+/**
+ * 합류(accepted)한 멤버만 조회.
+ * 초대 대기(invited)/거절(declined) 멤버는 지출·정산·예산 등의 인원에서 제외한다.
+ * useMembers와 같은 캐시를 공유하고 select로만 거른다.
+ * (초대 대기 목록이 필요한 멤버 화면은 useMembers를 그대로 쓴다.)
+ */
+export function useAcceptedMembers(tripId: string) {
+  return useQuery({
+    queryKey: ['members', tripId],
+    queryFn: () => fetchMembers(tripId),
+    enabled: !!tripId,
+    select: (all) => all.filter((m) => m.inviteStatus === 'accepted'),
+  });
+}
+
 /** 가상 멤버 추가 */
 export function useAddVirtualMember(tripId: string) {
   const queryClient = useQueryClient();
