@@ -2,6 +2,7 @@
 
 import { useAppStore } from '@/stores/app-store';
 import { useNotifications } from '@/hooks/use-notifications';
+import { useNewNotificationToast } from '@/hooks/use-new-notification-toast';
 import { Bell, PanelLeftOpen, Plus, Search, X } from 'lucide-react';
 import Link from 'next/link';
 
@@ -26,6 +27,8 @@ export function Topbar({
   const { sidebarOpen, toggleSidebar, searchQuery, setSearchQuery } =
     useAppStore();
   const { data: notifications } = useNotifications();
+  // 새 알림이 도착하면 토스트로 알림 (벨 배지는 그대로 유지)
+  useNewNotificationToast();
   const unreadCount = notifications?.filter((n) => !n.isRead).length ?? 0;
 
   return (
